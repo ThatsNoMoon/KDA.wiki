@@ -113,6 +113,7 @@ KDA Provides a variety of other extension methods on JDA entities; at least one 
 * `RestAction`
 * `Role`
 * `User`
+
 A handful of examples of how to use KDA's extensions are listed below.
 
 ```kotlin
