@@ -1,7 +1,7 @@
 # KDA Examples
 
 ### Using Builders
-KDA provides a variety of 'builder' functions to create various JDA entities. The first one you may want to use is the `buildClient` (or `buildClientAsync`) function. This use will block until JDA finishes building:
+KDA provides a variety of 'builder' functions to create various JDA entities. The first one you may want to use is the `buildClient` (or `buildClientAsync`) function. This will block until JDA finishes building:
 ```kotlin
 val jda: JDA = buildClient(AccountType.BOT) {
     setToken("hahagr8tokenm8")
