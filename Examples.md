@@ -25,8 +25,8 @@ val messageToSend: Message = buildMessage {
 KPromise is a versatile asynchronous future class, designed to create a promise from the result of a blocking or suspending function. KPromises may be created manually with the `promisify` function like so:
 ```kotlin
 val promise: KPromise<String> = promisify {
-    delay(1000) // Because KPromises use coroutines, suspending functions may be used normally
-                // instead of using blocking functions, saving resources
+    delay(1000) // Because KPromises use coroutines, suspending functions may be used
+                // normally instead of using blocking functions, saving resources
     "Big long computation complete!"
 }
 ```
@@ -97,7 +97,9 @@ Calling `promisify`, `then`, `catch`, or `accept` on a RestAction automatically 
 val promise: KPromise<Message> = channel.sendMessage("Hey guys, KDA here!").promisify()
 ```
 ```kotlin
-channel.sendMessage("Hey guys, JDA here!") then { channel.sendMessage("And KDA!").promisify() }
+channel.sendMessage("Hey guys, JDA here!") then { 
+    channel.sendMessage("And KDA!").promisify() 
+}
 ```
 
 ### Using other extensions
@@ -114,11 +116,13 @@ KDA Provides a variety of other extension methods on JDA entities; at least one 
 A handful of examples of how to use KDA's extensions are listed below.
 
 ```kotlin
-val sentMessagePromise: KPromise<Message> = event.channel sendTextAsync { "Discord.jar is a meme }
+val sentMessagePromise: KPromise<Message> = event.channel sendTextAsync { 
+    "Discord.jar is a meme"
+}
 ```
 ```kotlin
 val reply: Message = message.reply { 
-    append("U WOT")                // Using a MessageBuilder inline
+    append("U WOT")            // Using a MessageBuilder inline
     setEmbed(buildEmbed {
         setDescription("U mad bro")
     })
@@ -128,16 +132,19 @@ val reply: Message = message.reply {
 val channelCopy: Channel = event.channel.createCopy()
 ```
 ```kotlin
-val roleCopy: KPromise<Role> = event.member.roles[0].createCopyAsync() // This assumes they have at least one role.
+val roleCopy: KPromise<Role> = event.member.roles[0].createCopyAsync() 
+    // This assumes they have at least one role.
 ```
 ```kotlin
 val newTextChannel: TextChannel = event.guild.buildTextChannel("new-channel") {
-    setTopic("Discuss new features here!") // buildTextChannel and buildVoiceChannel (and their async versions)
-    setNSFW(false)                         // all use ChannelAction as a builder class.
-}                                          // The non-async versions are blocking, the async versions return KPromises.
+    setTopic("Discuss new features here!") // buildTextChannel and buildVoiceChannel 
+    setNSFW(false)                         //    (and their async versions)
+}                                          // all use ChannelAction as a builder class.
+                                           // The non-async versions are blocking, 
+                                           // the async versions return KPromises.
 ```
 ```kotlin
-val voiceChannelPromise: KPromise<VoiceChannel> = event.guild.buildVoiceChannelAsync("Sik Toons") {
+val voiceChannelPromise = event.guild.buildVoiceChannelAsync("Sik Toons") {
     setParent(voiceChannelsCategory)
     setUserLimit(5)
 }
